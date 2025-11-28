@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chemistry Vocabulary - Ms Fan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* ===== 全局样式 ===== */
+    :root {
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --bg: #f4f5fb;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0f2fe 0, #f4f5fb 45%, #eef2ff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ===== 顶部标题区域 ===== */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 700px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 span.logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    select, button {
+      font: inherit;
+    }
+
+    .select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      min-width: 180px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .pill.secondary {
+      background: #fff;
+      color: var(--text-main);
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .pill.secondary:hover {
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ===== 主体三列区域：卡片 + 测试 + 词表 ===== */
+    main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== Flashcard 区域 ===== */
+    .card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(239, 246, 255, 0.98));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.12), transparent 58%);
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard {
+      margin-top: 10px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #cbd5f5;
+      padding: 20px 18px;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .flash-main {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flash-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .flash-example {
+      font-size: 0.86rem;
+      color: #4b5563;
+      border-left: 3px solid var(--primary-light);
+      padding-left: 8px;
+      margin-top: 4px;
+    }
+
+    .flash-tagline {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .flash-controls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flash-controls .group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill.small {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      box-shadow: none;
+    }
+
+    /* ===== Quiz 区域 ===== */
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .quiz-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .quiz-header span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-question {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .quiz-question span.en {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-option {
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.1s ease, border-color 0.1s ease, transform 0.08s ease;
+    }
+
+    .quiz-option:hover {
+      background: #eff6ff;
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+
+    .quiz-option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+
+    .quiz-feedback {
+      font-size: 0.82rem;
+      min-height: 1.2em;
+      margin-top: 2px;
+    }
+
+    .quiz-feedback.correct {
+      color: #15803d;
+    }
+
+    .quiz-feedback.wrong {
+      color: #b91c1c;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .quiz-score {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== 词汇表区域 ===== */
+    .vocab-card {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 16px;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    .vocab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .vocab-header h2 {
+      font-size: 0.98rem;
+    }
+
+    .vocab-header span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      padding: 6px 4px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f9fafb;
+      z-index: 1;
+    }
+
+    tbody tr:hover {
+      background: #f3f4ff;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    /* ===== 辅助元素 ===== */
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .badge-en {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 2px 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge-zh {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 2px 6px;
+      background: #dcfce7;
+      color: #166534;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <div class="title-block">
+      <h1>
+        <span class="logo-dot"></span>
+        Chemistry Vocabulary Lab
+      </h1>
+      <p class="subtitle">
+        by Ms Fan · 化学英语词汇记忆网页（点击卡片切换中英，右侧小测验）
+      </p>
+    </div>
+
+    <div class="controls-bar">
+      <select id="categorySelect" class="select">
+        <option value="all">📚 All categories / 全部分类</option>
+        <option value="lab">🧪 Laboratory equipment / 实验器材</option>
+        <option value="acid">⚗️ Acid, base & salt / 酸碱盐</option>
+        <option value="bonding">🧷 Bonding & structure / 键与结构</option>
+        <option value="calc">🧮 Stoichiometry / 计算</option>
+      </select>
+
+      <button id="shuffleBtn" class="pill secondary">🔀 随机打乱词汇</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Flashcard 区 ===== -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            Flashcard · 单词卡
+            <span class="chip" id="cardCategoryChip">Category</span>
+          </div>
+          <div class="card-subtitle">
+            点击白色区域可在 <span class="badge-en">English</span> / <span class="badge-zh">中文</span> 之间切换
+          </div>
+        </div>
+        <div class="card-subtitle">
+          <span id="cardIndexInfo">1 / N</span>
+        </div>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flash-main" id="flashMain">beaker</div>
+        <div class="flash-sub" id="flashSub">烧杯 · A container used to hold, stir and heat liquids.</div>
+        <div class="flash-example" id="flashExample">
+          Example: Measure 50 cm³ of water into the beaker.
+        </div>
+        <div class="flash-tagline">
+          点击卡片切换显示 / Tap to flip
+        </div>
+      </div>
+
+      <div class="flash-controls">
+        <div class="group">
+          <button class="pill small secondary" id="prevBtn">← 上一个</button>
+          <button class="pill small secondary" id="nextBtn">下一个 →</button>
+        </div>
+        <div class="group">
+          <button class="pill small" id="flipBtn">⇆ 切换中/英</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quiz 区 ===== -->
+    <section class="quiz-card">
+      <div class="quiz-header">
+        <h2>Quick Quiz · 小测验</h2>
+        <span>English → 中文（选择正确中文释义）</span>
+      </div>
+
+      <p class="quiz-question" id="quizQuestion">
+        What is the Chinese meaning of <span class="en" id="quizWord">beaker</span>?
+      </p>
+
+      <div class="quiz-options" id="quizOptions"></div>
+
+      <div class="quiz-feedback" id="quizFeedback"></div>
+
+      <div class="quiz-footer">
+        <button class="pill small" id="newQuizBtn">🧠 下一题 / New question</button>
+        <div class="quiz-score" id="quizScore">
+          Score: 0 / 0
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Vocabulary Table 区 ===== -->
+    <section class="vocab-card">
+      <div class="vocab-header">
+        <h2>Vocabulary list · 单词总表</h2>
+        <span>当前分类下的所有词汇（可用作课堂投影 & 复习）</span>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>English</th>
+          <th>中文</th>
+          <th>Category</th>
+          <th>Definition (EN)</th>
+        </tr>
+        </thead>
+        <tbody id="vocabTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+  // ===== 1. 词汇数据，可以后续自己慢慢往里加 =====
+  const VOCAB_DATA = [
+    // Laboratory equipment 实验器材
+    {
+      term: "beaker",
+      chinese: "烧杯",
+      definition: "A container used to hold, stir and heat liquids.",
+      example: "Measure 50 cm³ of water into the beaker.",
+      category: "lab"
+    },
+    {
+      term: "conical flask",
+      chinese: "锥形瓶",
+      definition: "A flask with a conical body and narrow neck, used for mixing without spilling.",
+      example: "Carry out the titration in a conical flask.",
+      category: "lab"
+    },
+    {
+      term: "burette",
+      chinese: "滴定管",
+      definition: "A long, graduated glass tube used to deliver accurate volumes in titrations.",
+      example: "Record the final reading at the bottom of the meniscus in the burette.",
+      category: "lab"
+    },
+    {
+      term: "pipette",
+      chinese: "移液管 / 吸量管",
+      definition: "A glass tube used to transfer an accurate fixed volume of solution.",
+      example: "Use a pipette to transfer 25.0 cm³ of the acid.",
+      category: "lab"
+    },
+    {
+      term: "measuring cylinder",
+      chinese: "量筒",
+      definition: "Apparatus used to measure approximate volumes of liquids.",
+      example: "Measure 20 cm³ of water using a measuring cylinder.",
+      category: "lab"
+    },
+    {
+      term: "Bunsen burner",
+      chinese: "本生灯",
+      definition: "A gas burner used to heat substances safely in the laboratory.",
+      example: "Close the air hole to obtain a yellow safety flame on the Bunsen burner.",
+      category: "lab"
+    },
+
+    // Acid, base & salt 酸碱盐
+    {
+      term: "acid",
+      chinese: "酸",
+      definition: "A substance that produces H⁺ ions in aqueous solution.",
+      example: "Hydrochloric acid reacts with metals to form a salt and hydrogen.",
+      category: "acid"
+    },
+    {
+      term: "alkali",
+      chinese: "碱 / 可溶性碱",
+      definition: "A soluble base that produces OH⁻ ions in aqueous solution.",
+      example: "Sodium hydroxide is a strong alkali.",
+      category: "acid"
+    },
+    {
+      term: "salt",
+      chinese: "盐",
+      definition: "A compound formed when the hydrogen in an acid is replaced by a metal or ammonium ion.",
+      example: "Sodium chloride is a common salt formed from hydrochloric acid and sodium hydroxide.",
+      category: "acid"
+    },
+    {
+      term: "neutralisation",
+      chinese: "中和反应",
+      definition: "A reaction between an acid and an alkali to form a salt and water.",
+      example: "Neutralisation is used to treat acidic soils.",
+      category: "acid"
+    },
+
+    // Bonding & structure 键与结构
+    {
+      term: "ionic bond",
+      chinese: "离子键",
+      definition: "The electrostatic attraction between oppositely charged ions.",
+      example: "Sodium chloride has a giant ionic lattice held by ionic bonds.",
+      category: "bonding"
+    },
+    {
+      term: "covalent bond",
+      chinese: "共价键",
+      definition: "A bond formed by the sharing of a pair of electrons between two atoms.",
+      example: "In a water molecule, each O–H bond is a covalent bond.",
+      category: "bonding"
+    },
+    {
+      term: "metallic bond",
+      chinese: "金属键",
+      definition: "Attraction between positive metal ions and delocalised electrons.",
+      example: "Metallic bonding explains why metals conduct electricity.",
+      category: "bonding"
+    },
+    {
+      term: "giant covalent structure",
+      chinese: "巨型共价结构",
+      definition: "A large lattice in which atoms are joined by covalent bonds in all directions.",
+      example: "Diamond has a giant covalent structure and a very high melting point.",
+      category: "bonding"
+    },
+
+    // Stoichiometry 计算
+    {
+      term: "mole",
+      chinese: "摩尔",
+      definition: "The amount of substance containing Avogadro’s number of particles.",
+      example: "One mole of any gas occupies 24 dm³ at room conditions.",
+      category: "calc"
+    },
+    {
+      term: "molar mass",
+      chinese: "摩尔质量",
+      definition: "The mass of one mole of a substance, in g/mol.",
+      example: "The molar mass of water is 18 g/mol.",
+      category: "calc"
+    },
+    {
+      term: "concentration",
+      chinese: "浓度",
+      definition: "The amount of solute per unit volume of solution, often in mol/dm³.",
+      example: "Calculate the concentration of the solution using moles and volume.",
+      category: "calc"
+    },
+    {
+      term: "balanced equation",
+      chinese: "配平的化学方程式",
+      definition: "An equation in which the number of atoms of each element is the same on both sides.",
+      example: "Balanced equations are needed to work out reacting masses.",
+      category: "calc"
+    }
+  ];
+
+  // ===== 2. 状态变量 =====
+  let currentCategory = "all";
+  let filteredWords = [...VOCAB_DATA];
+  let currentIndex = 0;
+  let showEnglishSide = true; // true: 显示英文主面；false: 显示中文主面
+
+  let quizCurrentWord = null;
+  let quizScore = 0;
+  let quizTotal = 0;
+
+  // ===== 3. DOM 元素 =====
+  const categorySelect = document.getElementById("categorySelect");
+  const shuffleBtn = document.getElementById("shuffleBtn");
+
+  const flashcardEl = document.getElementById("flashcard");
+  const flashMainEl = document.getElementById("flashMain");
+  const flashSubEl = document.getElementById("flashSub");
+  const flashExampleEl = document.getElementById("flashExample");
+  const cardCategoryChip = document.getElementById("cardCategoryChip");
+  const cardIndexInfo = document.getElementById("cardIndexInfo");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const flipBtn = document.getElementById("flipBtn");
+
+  const quizQuestionEl = document.getElementById("quizQuestion");
+  const quizWordEl = document.getElementById("quizWord");
+  const quizOptionsEl = document.getElementById("quizOptions");
+  const quizFeedbackEl = document.getElementById("quizFeedback");
+  const quizScoreEl = document.getElementById("quizScore");
+  const newQuizBtn = document.getElementById("newQuizBtn");
+
+  const vocabTableBody = document.getElementById("vocabTableBody");
+
+  // ===== 4. 工具函数 =====
+  function categoryLabel(cat) {
+    switch (cat) {
+      case "lab": return "Laboratory equipment / 实验器材";
+      case "acid": return "Acid, base & salt / 酸碱盐";
+      case "bonding": return "Bonding & structure / 键与结构";
+      case "calc": return "Stoichiometry / 计算";
+      default: return "All / 全部";
+    }
+  }
+
+  function applyCategoryFilter() {
+    if (currentCategory === "all") {
+      filteredWords = [...VOCAB_DATA];
+    } else {
+      filteredWords = VOCAB_DATA.filter(w => w.category === currentCategory);
+    }
+    currentIndex = 0;
+    renderFlashcard();
+    renderVocabTable();
+    generateQuizQuestion();
+  }
+
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+
+  // ===== 5. Flashcard 渲染 =====
+  function renderFlashcard() {
+    if (filteredWords.length === 0) {
+      flashMainEl.textContent = "No words in this category.";
+      flashSubEl.textContent = "当前分类下还没有单词。";
+      flashExampleEl.textContent = "";
+      cardCategoryChip.textContent = "Category";
+      cardIndexInfo.textContent = "0 / 0";
+      return;
+    }
+
+    const word = filteredWords[currentIndex];
+    cardCategoryChip.textContent = categoryLabel(word.category);
+    cardIndexInfo.textContent = `${currentIndex + 1} / ${filteredWords.length}`;
+
+    if (showEnglishSide) {
+      flashMainEl.textContent = word.term;
+      flashSubEl.textContent = `${word.chinese} · ${word.definition}`;
+    } else {
+      flashMainEl.textContent = word.chinese;
+      flashSubEl.textContent = `${word.term} · ${word.definition}`;
+    }
+    flashExampleEl.textContent = `Example: ${word.example}`;
+  }
+
+  function nextCard() {
+    if (filteredWords.length === 0) return;
+    currentIndex = (currentIndex + 1) % filteredWords.length;
+    renderFlashcard();
+  }
+
+  function prevCard() {
+    if (filteredWords.length === 0) return;
+    currentIndex = (currentIndex - 1 + filteredWords.length) % filteredWords.length;
+    renderFlashcard();
+  }
+
+  function flipCard() {
+    showEnglishSide = !showEnglishSide;
+    renderFlashcard();
+  }
+
+  // ===== 6. Quiz 逻辑 =====
+  function generateQuizQuestion() {
+    quizFeedbackEl.textContent = "";
+    quizFeedbackEl.className = "quiz-feedback";
+
+    if (filteredWords.length < 2) {
+      quizQuestionEl.textContent = "Not enough words in this category for a quiz.";
+      quizOptionsEl.innerHTML = "";
+      return;
+    }
+
+    // 随机选一个正确单词
+    quizCurrentWord = filteredWords[Math.floor(Math.random() * filteredWords.length)];
+    quizWordEl.textContent = quizCurrentWord.term;
+
+    quizQuestionEl.innerHTML = `What is the Chinese meaning of <span class="en" id="quizWord">${quizCurrentWord.term}</span>?`;
+
+    // 准备选项：1 正确 + 3 错误
+    const options = [quizCurrentWord];
+
+    const candidates = filteredWords.filter(w => w !== quizCurrentWord);
+    shuffleArray(candidates);
+    while (options.length < 4 && candidates.length > 0) {
+      options.push(candidates.pop());
+    }
+
+    shuffleArray(options);
+
+    quizOptionsEl.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-option";
+      btn.textContent = opt.chinese;
+      btn.dataset.term = opt.term;
+
+      btn.addEventListener("click", () => {
+        handleQuizAnswer(opt);
+      });
+
+      quizOptionsEl.appendChild(btn);
+    });
+  }
+
+  function handleQuizAnswer(selectedWord) {
+    const optionButtons = quizOptionsEl.querySelectorAll(".quiz-option");
+    optionButtons.forEach(btn => {
+      btn.disabled = true;
+      const term = btn.dataset.term;
+      if (term === quizCurrentWord.term) {
+        btn.classList.add("correct");
+      }
+    });
+
+    quizTotal += 1;
+    if (selectedWord.term === quizCurrentWord.term) {
+      quizScore += 1;
+      quizFeedbackEl.textContent = "✅ Correct! 做得很好！";
+      quizFeedbackEl.classList.add("correct");
+    } else {
+      quizFeedbackEl.textContent =
+        `❌ Not quite. 正确答案是：${quizCurrentWord.chinese} (${quizCurrentWord.term}).`;
+      quizFeedbackEl.classList.add("wrong");
+      const clickedBtn = Array.from(optionButtons).find(
+        btn => btn.dataset.term === selectedWord.term
+      );
+      if (clickedBtn) {
+        clickedBtn.classList.add("wrong");
+      }
+    }
+
+    quizScoreEl.textContent = `Score: ${quizScore} / ${quizTotal}`;
+  }
+
+  // ===== 7. 词汇表渲染 =====
+  function renderVocabTable() {
+    vocabTableBody.innerHTML = "";
+
+    filteredWords.forEach(word => {
+      const tr = document.createElement("tr");
+
+      const tdTerm = document.createElement("td");
+      tdTerm.textContent = word.term;
+
+      const tdChinese = document.createElement("td");
+      tdChinese.textContent = word.chinese;
+
+      const tdCat = document.createElement("td");
+      const spanTag = document.createElement("span");
+      spanTag.className = "tag";
+      spanTag.textContent = categoryLabel(word.category).split("/")[0].trim();
+      tdCat.appendChild(spanTag);
+
+      const tdDef = document.createElement("td");
+      tdDef.textContent = word.definition;
+
+      tr.appendChild(tdTerm);
+      tr.appendChild(tdChinese);
+      tr.appendChild(tdCat);
+      tr.appendChild(tdDef);
+
+      vocabTableBody.appendChild(tr);
+    });
+  }
+
+  // ===== 8. 事件绑定 =====
+  categorySelect.addEventListener("change", () => {
+    currentCategory = categorySelect.value;
+    applyCategoryFilter();
+  });
+
+  shuffleBtn.addEventListener("click", () => {
+    shuffleArray(filteredWords);
+    currentIndex = 0;
+    renderFlashcard();
+    generateQuizQuestion();
+  });
+
+  nextBtn.addEventListener("click", nextCard);
+  prevBtn.addEventListener("click", prevCard);
+  flipBtn.addEventListener("click", flipCard);
+  flashcardEl.addEventListener("click", flipCard);
+  newQuizBtn.addEventListener("click", generateQuizQuestion);
+
+  // ===== 9. 初始化 =====
+  applyCategoryFilter();
+  renderFlashcard();
+  renderVocabTable();
+  generateQuizQuestion();
+</script>
+</body>
+</html>
